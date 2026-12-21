@@ -95,8 +95,9 @@ test('loads a NIfTI phantom: MPR views, orientation, HU read-out, presets', asyn
   await page.keyboard.press('Shift+Digit7');
   for (const vp of ['vp0', 'vp1', 'vp2']) await expect(page.getByTestId(`window-readout-${vp}`)).toHaveText('W 2000 L 500');
   // body pixel grey level for 40 HU in a 500/2000 window: (40 − (−500)) / 2000 ≈ 0.27
+  // the read-outs change at once, the canvas on the next frame (slower with software WebGL in CI)
+  await expect.poll(async () => Math.abs((await pixelAt(page, 'vp0', 0.5, 0.5))[0] - 0.27 * 255), { timeout: 10_000 }).toBeLessThan(6);
   const px = await pixelAt(page, 'vp0', 0.5, 0.5);
-  expect(Math.abs(px[0] - 0.27 * 255)).toBeLessThan(6);
   expect(px[0]).toBe(px[1]);
 
   // wheel scrolls slices on the active view
