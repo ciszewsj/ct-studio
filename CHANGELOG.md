@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+* Licensed under the Apache License 2.0; privacy statement, uninstall notes and code signing
+  policy in the README.
+* Windows release: the Node.js signature copied with `node.exe` is removed during the build (it
+  was left broken inside the program); the release workflow can have the program signed through
+  SignPath Foundation (free code signing for open source projects).
+
 ## [0.1.0] - 2026-12-21
 
 First release. **Research use only** — CT Studio is not a medical device and must not be used for

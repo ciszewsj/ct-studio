@@ -10,6 +10,11 @@ A local, offline, browser-based CT viewer and manual segmentation workstation fo
 * Two ways to run it: **CT Studio desktop** (one program for Windows / Linux, recommended — direct
   access to folders, no permission prompts) or any Chromium browser (installable PWA, offline).
 
+## Download
+
+Windows and Linux programs and the web build: [Releases](https://github.com/ciszewsj/ct-studio/releases)
+(see the [code signing policy](#code-signing-policy)).
+
 ## CT Studio desktop (Windows / Linux)
 
 `CT Studio.exe` (Windows) or `ct-studio` (Linux) starts a small local server for the app and
@@ -37,7 +42,14 @@ npm run desktop                    # run from source with Node (serves dist/)
 
 The executables are Node single executable applications with `dist/` embedded; the Linux build
 downloads the matching Linux Node binary once, at build time. Nothing is downloaded at run time.
-The program is not code-signed: Windows SmartScreen may ask once (More info → Run anyway).
+Until the Windows program is signed (see [code signing policy](#code-signing-policy)), Windows
+SmartScreen may ask once (More info → Run anyway). To avoid it for a downloaded zip, unblock it
+before unpacking: `Unblock-File .\CT-Studio-<version>-windows-x64.zip` (or Properties → Unblock).
+
+**Uninstall:** CT Studio installs nothing. Delete the program folder, and, to remove its settings,
+recent folders, unsaved drafts and log as well, `%LOCALAPPDATA%\CT Studio` (Windows) or
+`~/.local/state/ct-studio` (Linux). Images, masks and review files you saved stay where you saved
+them.
 
 ## Features (P0)
 
@@ -145,3 +157,31 @@ CT_STUDIO_DATASET=/path/to/dataset npx playwright test e2e/dataset.local.spec.ts
 World coordinates are **LPS** (as in DICOM, ITK/SimpleITK and 3D Slicer files). NIfTI's RAS is
 converted when reading and writing. The viewer shows the voxel grid in the nearest anatomical
 orientation using the radiological convention (patient left on screen right).
+
+## Privacy
+
+This program will not transfer any information to other networked systems unless specifically
+requested by the user or the person installing or operating it. CT Studio desktop serves the app
+only on `127.0.0.1` of the same computer; images, segmentations, reviews and settings stay on it.
+
+## Code signing policy
+
+Windows releases are built from this repository by GitHub Actions
+([release workflow](.github/workflows/release.yml)) and are to be signed through SignPath:
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/).
+
+* Committers and reviewers: [ciszewsj](https://github.com/ciszewsj)
+* Approvers: [ciszewsj](https://github.com/ciszewsj)
+
+Every signing request is approved by hand for a release tag; only programs built by the workflow
+from this repository's source are signed. Release 0.1.0 was published before signing was set up
+and is not signed. The signed program also contains the Node.js runtime
+([MIT and bundled licenses](https://github.com/nodejs/node/blob/main/LICENSE)), as every Node.js
+single executable application does.
+
+## License
+
+[Apache License 2.0](LICENSE). Research use only: CT Studio is not a medical device and comes
+without any warranty (see the license).

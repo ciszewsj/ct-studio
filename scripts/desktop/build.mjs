@@ -64,6 +64,7 @@ async function buildWindows() {
   mkdirSync(dir, { recursive: true });
   const exe = join(dir, 'CT Studio.exe');
   copyFileSync(process.execPath, exe);
+  stripSignature(exe); // Node.js's own signature would be broken by the changes below
   const icon = join(work, 'ct-studio.ico');
   writeFileSync(icon, ico());
   const { rcedit } = await import('rcedit');
@@ -84,6 +85,26 @@ async function buildWindows() {
   if (!args.has('--console')) setGuiSubsystem(exe);
   writeFileSync(join(dir, 'README.txt'), readme('CT Studio.exe'));
   log(`Windows: ${relative(root, exe)} (${(statSync(exe).size / 1e6).toFixed(0)} MB)`);
+}
+
+/**
+ * Remove the Authenticode signature copied with node.exe: once resources and the app are added it
+ * is invalid, and its table entry would point into the middle of the file. The result is a clean
+ * unsigned program, ready to be signed (see the code signing policy in README.md).
+ */
+function stripSignature(exe) {
+  const b = readFileSync(exe);
+  const pe = b.readUInt32LE(0x3c);
+  if (b.toString('latin1', pe, pe + 4) !== 'PE\0\0') throw new Error('not a PE file');
+  const opt = pe + 24;
+  const entry = opt + (b.readUInt16LE(opt) === 0x20b ? 112 : 96) + 4 * 8; // data directory 4: certificate table
+  const offset = b.readUInt32LE(entry);
+  const size = b.readUInt32LE(entry + 4);
+  if (!size) return;
+  if (offset + size !== b.length) throw new Error('signature is not at the end of node.exe');
+  b.writeUInt32LE(0, entry);
+  b.writeUInt32LE(0, entry + 4);
+  writeFileSync(exe, b.subarray(0, offset));
 }
 
 /** No console window: PE optional header Subsystem = WINDOWS_GUI. */

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for the Windows release (paste into the SignPath project as the
+  artifact configuration with slug "windows-exe"). The GitHub artifact uploaded by
+  .github/workflows/release.yml is a zip that holds "CT Studio.exe"; only that file is signed, and
+  only when its version resources name this product and the release version.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="CT Studio.exe" product-name="CT Studio" product-version="${version}" file-version="${version}" original-filename="CT Studio.exe">
+      <authenticode-sign description="CT Studio" description-url="https://github.com/ciszewsj/ct-studio" />
+    </pe-file>
+  </zip-file>
+</artifact-configuration>
