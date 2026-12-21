@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Dark, low-glare workstation palette (images are the brightest thing on screen). */
+@theme {
+  --color-background: #0b0d10;
+  --color-foreground: #d7dde5;
+  --color-card: #12151a;
+  --color-card-foreground: #d7dde5;
+  --color-popover: #161a20;
+  --color-popover-foreground: #d7dde5;
+  --color-primary: #38bdf8;
+  --color-primary-foreground: #061018;
+  --color-secondary: #1f252e;
+  --color-secondary-foreground: #d7dde5;
+  --color-muted: #1a1f26;
+  --color-muted-foreground: #7f8b99;
+  --color-accent: #1d232c;
+  --color-accent-foreground: #e8edf3;
+  --color-destructive: #ef4444;
+  --color-border: #242b35;
+  --color-input: #2b333e;
+  --color-ring: #38bdf8;
+  --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+  input,
+  textarea {
+    user-select: text;
+  }
+  * {
+    border-color: var(--color-border);
+    scrollbar-width: thin;
+    scrollbar-color: #2b333e transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  ::selection {
+    background: rgb(56 189 248 / 0.35);
+  }
+}

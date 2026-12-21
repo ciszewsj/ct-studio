@@ -1,0 +1,4 @@
+# independent validation of geometry / exports (src/tests/sitk.integration.test.ts)
+SimpleITK==2.5.5
+nibabel==5.4.2
+numpy>=2.0,<3
